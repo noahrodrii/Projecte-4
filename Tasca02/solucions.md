@@ -173,7 +173,7 @@ Seleccionant el **quart commit** (on es va afegir `enps08`) dins l'eina gràfica
 
 En aquesta vista es mostra l'estat exacte del fitxer en aquell punt del temps, ressaltant en **verd** les línies inserides (`enps08` i `dhcp4: true`)
 
-![Inspecció de canvis en verd del quart commit](/Projecte-4/Tasca02/img/config_yaml2.png)
+![Inspecció de canvis en verd del quart commit](/Tasca02/img/config_yaml2.png)
 
 ![Inspecció](/Tasca02/img/revert_result.png)
 
