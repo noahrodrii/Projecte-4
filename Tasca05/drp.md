@@ -68,3 +68,5 @@
 
 * **A nivell local (immediatesa):** La còpia més recent (especialment els volcats cada 4 hores de comptabilitat) es manté al NAS i a la cinta diària en curs dins un **armari rack ignífug tancat amb clau**, connectat a un SAI i en una sala separada del servidor principal per assegurar una restauració immediata (< 4 hores).
 * **A nivell extern (supervivència davant desastres):** Aquesta mateixa còpia recent es replica automàticament al Cloud i, al final de cada setmana/mes, les cintes corresponents de l'esquema GFS es traslladen físicament a una **ubicació externa segura** (com una caixa forta en una altra seu o un servei de custòdia externa amb control ambiental) per protegir l'empresa davant d'incendis, inundacions o robatoris.
+
+Fase 2: Treball en grup
