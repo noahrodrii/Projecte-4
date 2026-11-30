@@ -24,3 +24,11 @@ Backlog creat amb el meu company Lucas per el projecte.
 ## Dia 23/11
 
 <img src="/Tasca01/img/23-11.png" width="500">
+
+## Dia 24/11
+
+<img src="/Tasca01/img/24-11.png" width="500">
+
+## Dia 30/11
+
+<img src="/Tasca01/img/30-11.png" width="500">
