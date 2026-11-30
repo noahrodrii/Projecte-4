@@ -28,7 +28,7 @@ git add README.md
 git commit -m "docs: inicialitza la repositori de prova per tasca 2"
 ```
 
-![Captura dels dos primers commits](/Projecte-4/Tasca02/img/docs.png)
+![Captura dels dos primers commits](/Tasca02/img/docs.png)
 
 
 ### 2. Configuració inicial de xarxa i segon commit
@@ -43,7 +43,8 @@ network:
     enps03:
       dhcp4: true
 ```
-![commit feat](/Projecte-4/Tasca02/img/config_yaml_1.png)
+
+![commit feat](/Tasca02/img/config_yaml_1.png)
 
 Com que s'està afegint una nova funcionalitat/configuració al projecte, s'ha utilitzat el prefix `feat:` per al missatge del commit:
 
@@ -52,7 +53,7 @@ git add 00-installer-config.yaml
 git commit -m "feat: afegeix configuracio inicial de xarxa amb dhcp a enps03"
 ```
 
-![commit feat](/Projecte-4/Tasca02/img/feat.png)
+![commit feat](/Tasca02/img/feat.png)
 
 ---
 
@@ -65,8 +66,8 @@ S'han executat les dues variants de `git log` per comparar la informació que of
 * **`git log`**: Mostra el hash complet (SHA-1) de cada commit, on apunta `HEAD`, l'autor, la data exacta i el missatge complet.
 * **`git log --oneline`**: Mostra una versió compacta d'una sola línia per commit amb els primers 7 caràcters del hash i el títol del missatge, ideal per a una lectura ràpida.
 
-![git log](/Projecte-4/Tasca02/img/git%20log_all.png)
-![git log --oneline](/Projecte-4/Tasca02/img/git_log-oneline.png)
+![git log](/Tasca02/img/git%20log_all.png)
+![git log --oneline](/Tasca02/img/git_log-oneline.png)
 
 ### 2. Inspecció visual i detallada de `HEAD`
 
@@ -78,8 +79,8 @@ git show HEAD
 
 Aquesta comanda mostra les metadades del darrer commit juntament amb el *diff* (les línies afegides en verd amb un `+`).
 
-![Inspecció de HEAD a la terminal](/Projecte-4/Tasca02/img/git_showHEAD.png)
-![Inspecció de HEAD eina grafica](/Projecte-4/Tasca02/img/feat.png)
+![Inspecció de HEAD a la terminal](/Tasca02/img/git_showHEAD.png)
+![Inspecció de HEAD eina grafica](/Tasca02/img/feat.png)
 ---
 
 ## Part 3: Recuperar versions anteriors del working directory
@@ -103,7 +104,7 @@ A VS Code el fitxer apareix marcat amb una **`M`** (*Modified*), i executant `gi
 git status
 ```
 
-![Estat del repositori amb el fitxer modificat](/Projecte-4/Tasca02/img/modific.png)
+![Estat del repositori amb el fitxer modificat](/Tasca02/img/modific.png)
 
 ### 2. Descartar els canvis (`git revert`)
 
@@ -116,7 +117,7 @@ git status
 
 Un cop executat, el fitxer ha recuperat la interfície `enps03` i `git status` indica *"nothing to commit, working tree clean"*, confirmant que el *Working Directory*, l'*Staging Area* i el repositori estan sincronitzats.
 
-![Estat net després d'executar git reset](/Projecte-4/Tasca02/img/git_status.png)
+![Estat net després d'executar git reset](/Tasca02/img/git_status.png)
 
 ---
 
@@ -152,7 +153,7 @@ S'han realitzat tres modificacions successives sobre `00-installer-config.yaml`,
 
 Revisant l'historial amb `git log --oneline`, es visualitzen els 5 commits realitzats fins al moment:
 
-![Historial complet amb els 5 commits](/Projecte-4/Tasca02/img/update_3.png)
+![Historial complet amb els 5 commits](/Tasca02/img/update_3.png)
 
 ### 2. Exemple de `git revert`
 
@@ -164,24 +165,25 @@ git revert --no-edit HEAD~2..HEAD
 
 Com es pot observar a **Git Graph**, no s'ha esborrat cap commit anterior, sinó que s'ha generat un **nou commit de tipus `Revert`** que aplica els canvis inversos, mantenint intacta la traçabilitat del projecte.
 
-![Nou commit de Revert visualitzat a Git Graph](/Projecte-4/Tasca02/img/revert.png)
+![Nou commit de Revert visualitzat a Git Graph](/Tasca02/img/revert.png)
 
 ### 3. Exploració d'un commit anterior a VS Code
+
 Seleccionant el **quart commit** (on es va afegir `enps08`) dins l'eina gràfica de VS Code i fent clic sobre el fitxer `00-installer-config.yaml`, s'obre una pestanya de comparació (*Diff View*). 
 
 En aquesta vista es mostra l'estat exacte del fitxer en aquell punt del temps, ressaltant en **verd** les línies inserides (`enps08` i `dhcp4: true`)
 
 ![Inspecció de canvis en verd del quart commit](/Projecte-4/Tasca02/img/config_yaml2.png)
 
-![Inspecció](/Projecte-4/Tasca02/img/revert_result.png)
+![Inspecció](/Tasca02/img/revert_result.png)
 
 ### 4. Eliminació del darrer commit amb `git reset`
 
 Finalment, per provar l'eliminació destructiva de l'últim commit (el commit de *revert*)
 
-![Execució de git reset](/Projecte-4/Tasca02/img/reset.png)
+![Execució de git reset](//Tasca02/img/reset.png)
 
-![Execució de git reset](/Projecte-4/Tasca02/img/sure_reset.png)
+![Execució de git reset](/Tasca02/img/sure_reset.png)
 
 **Resultat observat:**
-![Execució de git reset --hard HEAD~1 i comprovació final](/Projecte-4/Tasca02/img/reset_result.png)
+![Execució de git reset --hard HEAD~1 i comprovació final](/Tasca02/img/reset_result.png)
