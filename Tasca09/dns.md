@@ -254,3 +254,36 @@ dig google.com
 <img src="/Tasca09/img/dig -x_client.png" width="400">
 
 <img src="/Tasca09/img/dig_google_client.png" width="400">
+
+
+---
+
+## 7. Reenviadors condicionals (Conditional Forwarders)
+
+A diferència dels reenviadors generals definits a `named.conf.options` (que envien qualsevol petició externa desconeguda al mateix servidor DNS), un **reenviador condicional** permet redirigir les consultes d'un domini concret cap a un servidor DNS específic.
+
+### 7.1. Configuració a `/etc/bind/named.conf.local`
+
+Per definir un reenviador condicional per al domini `escolapia.cat`, afegim un bloc `zone` de tipus `forward` a l'arxiu `/etc/bind/named.conf.local` indicant el servidor DNS (`forwarders`) encarregat de resoldre aquest domini:
+
+```bind
+zone "escolapia.cat" {
+    type forward;
+    forwarders { 8.8.8.8; };
+};
+```
+<img src="/Tasca09/img/renviador.png" width="450">
+
+### 7.2. Validació, recàrrega i comprovació del reenviament
+
+Comprovem que no hi hagi errors de sintaxi amb `named-checkconf`, recarreguem la configuració del servidor DNS sense aturar el servei mitjançant `rndc reload` i verifiquem amb `dig` que el nostre servidor (`192.168.4.24`) resol correctament el domini `escolapia.cat`:
+
+```bash
+sudo named-checkconf
+sudo rndc reload
+dig @192.168.4.24 escolapia.cat
+```
+
+Com s'observa a la secció `ANSWER SECTION`, la consulta retorna `status: NOERROR` i resol l'adreça IP `185.66.41.252` per a `escolapia.cat`.
+
+<img src="/Tasca09/img/dig_escolapia.png" width="500">
