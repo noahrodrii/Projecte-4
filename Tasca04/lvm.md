@@ -236,5 +236,115 @@ Quan un volum es queda sense espai lliure, LVM permet fer-lo créixer aprofitant
    df -h /mnt/dades
    ls -lh /mnt/dades
    ```
+
    ![final](/Tasca04/img/validacio.png)
+
 ---
+
+## Pràctica: Espais d'Emmagatzematge (Storage Spaces) a Windows 11
+
+---
+
+## 1. Preparació de l'Entorn de Treball
+
+Per dur a terme aquesta pràctica s'ha utilitzat una màquina virtual amb **Windows 11**. Abans d'iniciar el sistema operatiu (amb la màquina completament apagada), s'han afegit **3 discs durs virtuals addicionals de 10 GB** cadascun des de la configuració de l'hipervisor (VirtualBox / VMware).
+
+
+![Configuració discs VM](/Tasca04/img/discs_vm.png)
+
+Un cop iniciat Windows 11, comprovem des de l'**Administració de discs** (*Disk Management*) que el sistema detecta correctament les tres noves unitats sense assignar.
+
+![Administració de discs inicial](/Tasca04/img/discs_managemnt.png)
+
+---
+
+## 2. Configuració Inicial: Creació de l'Storage Pool
+
+El primer pas consisteix a agrupar els tres discs físics simulats en un únic bloc lògic anomenat **Grup d'emmagatzematge (Storage Pool)**.
+
+1. Accedim a **Configuració > Sistema > Emmagatzematge > Configuració avançada d'emmagatzematge > Espais d'emmagatzematge**.
+2. Seleccionem l'opció **Crea un grup nou i un espai d'emmagatzematge**.
+3. Seleccionem els **3 discs de 10 GB** disponibles i creem el grup (capacitat total bruta de ~30 GB).
+
+![Selecció de discs per al Pool](/Tasca04/img/creació_pool.png)
+
+---
+
+## 3. Estudi de Configuracions de Resiliència
+
+A continuació, s'analitzen i s'implementen les diferents configuracions de tolerància a fallades que ofereix Windows 11.
+
+### 3.1. Resiliència de Mirall Doble (Two-way Mirror)
+
+Aquesta configuració escriu una còpia exacta de les dades en dos discs diferents simultàniament.
+
+* **Discs utilitzats:** 2 discs de 10 GB.
+* **Capacitat útil resultant:** ~10 GB (eficiència del 50%, ja que la meitat de l'espai es destina a la redundància).
+* **Tolerància a fallades:** Suporta la fallada d'**1 disc** sense pèrdua de dades.
+
+![Creació Mirall Doble](/Tasca04/img/mirall_doble.png)
+
+#### Comprovació d'alta disponibilitat
+
+Per verificar la tolerància a fallades, s'ha copiat un fitxer de prova a la nova unitat creada i, posteriorment, s'ha desconnectat virtualment un dels dos discs del mirall (o se n'ha simulat l'extracció).
+
+* **Resultat:** L'espai d'emmagatzematge mostra un avís d'estat degradat (*Reduïda*), però **les dades continuen sent totalment accessibles** i el sistema segueix operant amb normalitat.
+
+![Prova alta disponibilitat](/Tasca04/img/deshabilitar.png)
+![Prova alta disponibilitat](/Tasca04/img/avis.png)
+
+---
+
+### 3.2. Resiliència de Paritat (Parity)
+
+En aquesta configuració, Windows distribueix tant les dades com la informació de paritat (càlculs matemàtics per reconstruir dades perdudes) entre tots els discs del grup.
+
+* **Discs utilitzats:** 3 discs de 10 GB.
+* **Capacitat útil resultant:** ~20 GB (eficiència del 66,6% amb 3 discs).
+* **Tolerància a fallades:** Suporta la fallada d'**1 disc**.
+
+![Creació Paritat](/Tasca04/img/parity.png)
+
+#### Comparativa d'eficiència d'espai: Paritat vs. Mirall
+
+* **Mirall doble:** Té una penalització d'espai fixa del **50%** ($1/2$ de la capacitat total), independentment de quants discs s'hi afegeixin. Ofereix millor rendiment en escriptura, però menys aprofitament.
+* **Paritat:** Només sacrifica l'equivalent a **1 disc** ($N - 1$) per emmagatzemar la informació de paritat. Amb 3 discs de 10 GB s'aprofiten 20 GB (66,6%), i com més discs s'afegeixin al grup, més augmenta la seva eficiència percentual respecte al mirall.
+
+---
+
+### 3.3. Resiliència de Mirall Triple (Three-way Mirror)
+
+El mirall triple guarda **tres còpies idèntiques** de cada dada en tres discs físics diferents, oferint la màxima protecció disponible a Windows 11.
+
+* **Requisit de discs:** Aquesta configuració exigeix un **mínim de 5 discs físics** al grup d'emmagatzematge.
+* **Ampliació del Pool:** Com que inicialment només teníem 3 discs de 10 GB, ha calgut apagar la màquina virtual, crear **2 discs addicionals de 10 GB** (arribant a un total de 5 discs de 10 GB) i afegir-los al *Storage Pool* existent.
+
+![Ampliació del Pool a 5 discs](/Tasca04/img/+disc.png)
+
+Un cop el grup compta amb els 5 discs (50 GB bruts), creem el nou espai amb **Mirall triple**:
+
+* **Capacitat útil resultant:** ~16,6 GB (eficiència del 33,3%, ja que cada dada s'escriu 3 vegades).
+* **Tolerància a fallades:** Suporta la fallada simultània de fins a **2 discs** sense pèrdua de dades.
+
+![Creació Mirall Triple](/Tasca04/img/mirall_triple.png)
+
+---
+
+## 4. Demostració de la Gestió i Manteniment
+
+Finalment, es comprova la facilitat d'administració i monitoratge de l'estat de salut dels discs i dels espais virtuals des de la consola de gestió de Windows 11 (i opcionalment via PowerShell).
+
+Des del panell d'**Espais d'emmagatzematge** podem visualitzar de manera centralitzada:
+
+1. L'estat general de salut del grup (*Correcte / Healthy*).
+2. L'ús real de la capacitat de cada disc físic i la distribució de les dades.
+3. Les opcions ràpides de manteniment: **Optimitza l'ús de la unitat** (rebalanceig de dades), **Canvia el nom**, **Afegeix discs** o **Prepara per treure** un disc avariat sense interrompre el servei.
+
+![Gestió i estat del Pool](/Tasca04/img/capacitat.png)
+![Gestió i estat del Pool](/Tasca04/img/propietats.png)
+
+Si hi ha un disc averiat
+![Gestió i estat del Pool](/Tasca04/img/advertencia.png)
+
+Solució
+![Gestió i estat del Pool](/Tasca04/img/solucio.png)
