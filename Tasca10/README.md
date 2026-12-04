@@ -1,0 +1,3 @@
+# Introducció
+
+EverPia ha rebut una petició del client DigiCore, preocupat per l’impacte ambiental i social dels serveis tecnològics que contracta (consum energètic dels servidors, obsolescència del maquinari, teletreball, igualtat de gènere, etc.). A més, DigiCore ha començat a avaluar els seus proveïdors amb criteris ASG (Ambientals, Socials i de Governança). Vol saber no només què fa EverPia pel planeta, sinó també com tracta les persones i com es gestiona com a empresa. D’aquesta avaluació en pot dependre la renovació del contracte. L’empresa demana a EverPia un breu informe per comprendre:
