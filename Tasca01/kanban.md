@@ -40,3 +40,7 @@ Backlog creat amb el meu company Lucas per el projecte.
 ## Dia 04/12
 
 <img src="/Tasca01/img/04-12.png" width="500">
+
+## Grafic
+
+<img src="/Tasca01/img/grafic.png" width="500">
