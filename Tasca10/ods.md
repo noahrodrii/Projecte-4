@@ -53,3 +53,61 @@
 * **Acció 6 (Formació en ciberseguretat):**
   * **Treballadors:** Hi guanyen coneixements útils tant per a la feina com per a la seva vida personal.
   * **Direcció:** Li suposa el cost econòmic de contractar el curs i el temps no productiu dels empleats durant les hores de formació.
+
+  ## Part amb el meu company
+
+### 1. ODS seleccionats i bones pràctiques proposades
+
+Per millorar la sostenibilitat de la nostra empresa de serveis informàtics, hem seleccionat tres Objectius de Desenvolupament Sostenible (ODS) clau per al sector tecnològic:
+
+* **ODS 7 (Energia assequible i no contaminant):** Enfocat a reduir el consum elèctric dels equips i infraestructures digitals.
+  * *Accions:* Contractar servidors amb energies 100 % renovables (*cloud* verd) i configurar l'apagada automàtica dels ordinadors fora de l'horari laboral.
+* **ODS 5 (Igualtat de gènere):** Enfocat a trencar la bretxa de gènere dins l'àmbit tecnològic.
+  * *Accions:* Aplicar processos de selecció cecs (sense foto ni dades personals al currículum) i garantir l'equitat salarial així com la promoció de dones a càrrecs tècnics i directius.
+* **ODS 16 (Pau, justícia i institucions sòlides):** Enfocat a la seguretat digital, la privacitat i l'ètica empresarial.
+  * *Accions:* Implantar l'autenticació en dos passos (2FA) i el xifratge de dades dels clients, i establir un codi ètic transparent que prohibeixi els tractes de favor amb proveïdors.
+
+---
+
+### 2. Taula 1. ODS, acció i aspecte ASG
+
+| ODS | Acció concreta | Aspecte ASG | Per què heu classificat així? |
+| :--- | :--- | :---: | :--- |
+| **ODS 7** | Allotjar els serveis en servidors amb energia 100 % renovable (*cloud* verd). | **A** | Redueix directament les emissions de $\text{CO}_2$ derivades del consum elèctric dels centres de dades. |
+| **ODS 7** | Configurar els ordinadors perquè s'apaguin automàticament a la nit i els caps de setmana. | **A** | Evita el malbaratament d'energia innecessari i disminueix la petjada de carboni de l'oficina. |
+| **ODS 5** | Fer processos de selecció anònims (sense foto) per evitar biaixos de gènere. | **S** | Promou la igualtat d'oportunitats i la diversitat en el moment de contractar nou personal. |
+| **ODS 5** | Auditar els sous per garantir la igualtat salarial i impulsar plans de promoció femenina. | **S** | Millora les condicions laborals, l'equitat interna i el benestar de les treballadores de l'empresa. |
+| **ODS 16** | Implantar l'autenticació en dos passos (2FA) i xifratge avançat per protegir dades. | **G** | Garanteix el compliment de la llei de protecció de dades (RGPD) i una gestió segura i responsable. |
+| **ODS 16** | Aplicar un codi ètic estrictament transparent en la contractació de proveïdors. | **G** | Prevé la corrupció, evita conflictes d'interessos i assegura l'ètica en la presa de decisions. |
+
+---
+
+### 3. Taula 2. Impacte de cada acció en els grups d’interès
+
+| Acció | Grup d’interès | Com l’afecta | Efecte (+ benefici / – esforç o cost) |
+| :--- | :--- | :--- | :---: |
+| **Servidors amb energia renovable** | **Clients (DigiCore)** | Poden presumir de tenir els seus serveis allotjats en una infraestructura neta i sostenible. | **+** |
+| | **Direcció i propietaris** | Assumeixen un cost econòmic o esforç tècnic inicial per migrar els servidors actuals. | **–** |
+| | **Societat (Medi ambient)** | Es redueixen les emissions de gasos amb efecte d'hivernacle. | **+** |
+| **Apagada automàtica d'equips** | **Direcció i propietaris** | Estalvien diners en la factura elèctrica mensual de l'empresa. | **+** |
+| | **Treballadors** | Han de canviar l'hàbit de deixar processos oberts a la nit i desar bé la feina abans de marxar. | **–** |
+| **Selecció anònima i igualtat salarial** | **Candidats i treballadors** | Tenen més igualtat d'oportunitats per entrar a l'empresa i reben un sou just per la mateixa feina. | **+** |
+| | **Direcció i Recursos Humans** | Han de dedicar més temps a revisar processos i assumir l'ajust econòmic per equiparar sous. | **–** |
+| **Seguretat (2FA) i xifratge de dades** | **Clients (DigiCore)** | Tenen la tranquil·litat que la seva informació confidencial està protegida contra ciberatacs. | **+** |
+| | **Treballadors** | Els suposa una petita incomoditat diària en haver de validar l'accés cada vegada que inicien sessió. | **–** |
+| **Codi ètic de contractació** | **Proveïdors** | Competeixen en igualtat de condicions reals, però s'eliminen els tractes de favor o regals. | **+ / –** |
+| | **Direcció i propietaris** | Millora la reputació i la transparència corporativa davant tercers. | **+** |
+
+---
+
+### 4. Beneficis globals (ambientals, socials i econòmics)
+
+* **Ambientals:** Disminució real del consum energètic i de les emissions contaminants gràcies a l'ús d'energies renovables i a la gestió eficient dels equips.
+* **Socials:** Creació d'un entorn laboral més just, inclusiu i atractiu per al talent femení, millorant el clima de treball i la cohesió de l'equip.
+* **Econòmics:** Estalvi directe en despeses fixes (electricitat), reducció del risc de patir multes per fallades de seguretat (RGPD) i millora de la competitivitat per captar nous clients.
+
+---
+
+### 5. Conclusió
+
+A **DigiCore** li interessa molt treballar amb un proveïdor que aplica bones pràctiques ASG perquè li garanteix un servei tecnològic segur, ètic i lliure de riscos legals o reputacionals. A més, col·laborar amb empreses responsables permet a DigiCore reduir la petjada ambiental de la seva pròpia cadena de subministrament i reforçar la seva imatge de marca sostenible davant dels seus clients finals.
